@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Off-Campus Placement & Internship Portal</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --badge-intern-bg: #dcfce7;
+            --badge-intern-text: #15803d;
+            --badge-job-bg: #dbeafe;
+            --badge-job-text: #1e40af;
+        }
+
+        .dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 3rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            padding: 3rem 1rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -2rem auto 0;
+            padding: 0 1.5rem;
+        }
+
+        .controls {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            flex: 1 1 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            outline: none;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 1px solid var(--border);
+            background: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge.internship {
+            background: var(--badge-intern-bg);
+            color: var(--badge-intern-text);
+        }
+
+        .badge.fulltime {
+            background: var(--badge-job-bg);
+            color: var(--badge-job-text);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .company-name {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .details-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .details-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .apply-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .apply-btn:hover {
+            background-color: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        <h1>Off-Campus Careers Hub</h1>
+        <p>Top Software, Data & Tech Opportunities for Freshers</p>
+    </header>
+
+    <div class="container">
+        <!-- Controls Section -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" onkeyup="filterJobs()" placeholder="Search by Role, Company, or Skill...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+                <button class="filter-btn" onclick="filterCategory('internship', this)">Internships</button>
+                <button class="filter-btn" onclick="filterCategory('fulltime', this)">Full-Time</button>
+            </div>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid" id="jobsGrid">
+
+            <!-- Card 1 -->
+            <div class="card" data-type="internship">
+                <div>
+                    <div class="badge-container">
+                        <span class="badge internship">Internship</span>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Posted Today</span>
+                    </div>
+                    <h3>SDE Intern</h3>
+                    <div class="company-name">Microsoft</div>
+                    <ul class="details-list">
+                        <li>📍 Location: Bengaluru / Remote</li>
+                        <li>🎓 Batch: 2026 Passouts</li>
+                        <li>💰 Stipend: ₹1,000,00/month</li>
+                    </ul>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" data-type="fulltime">
+                <div>
+                    <div class="badge-container">
+                        <span class="badge fulltime">Full-Time</span>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">2 days ago</span>
+                    </div>
+                    <h3>Graduate Engineer Trainee</h3>
+                    <div class="company-name">Jio Digital</div>
+                    <ul class="details-list">
+                        <li>📍 Location: Navi Mumbai</li>
+                        <li>🎓 Batch: 2025 / 2026</li>
+                        <li>💰 Package: 6.0 - 8.0 LPA</li>
+                    </ul>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" data-type="internship">
+                <div>
+                    <div class="badge-container">
+                        <span class="badge internship">Internship</span>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">3 days ago</span>
+                    </div>
+                    <h3>Frontend Developer Intern</h3>
+                    <div class="company-name">Cred</div>
+                    <ul class="details-list">
+                        <li>📍 Location: Work From Home</li>
+                        <li>🎓 Batch: Any Graduate</li>
+                        <li>💰 Stipend: ₹35,000/month</li>
+                    </ul>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card" data-type="fulltime">
+                <div>
+                    <div class="badge-container">
+                        <span class="badge fulltime">Full-Time</span>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Just Now</span>
+                    </div>
+                    <h3>Data Analyst - Freshers</h3>
+                    <div class="company-name">Amazon</div>
+                    <ul class="details-list">
+                        <li>📍 Location: Hyderabad</li>
+                        <li>🎓 Batch: 2024 / 2025</li>
+                        <li>💰 Package: 10.5 LPA</li>
+                    </ul>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Search Functionality
+        function filterJobs() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Category Filter Functionality
+        function filterCategory(category, button) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            let cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-type') === category) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Dark Mode Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeBtn = document.querySelector('.theme-toggle');
+            if(document.body.classList.contains('dark-mode')) {
+                themeBtn.innerText = '☀️ Light Mode';
+            } else {
+                themeBtn.innerText = '🌙 Dark Mode';
+            }
+        }
+    </script>
+</body>
+</html>
